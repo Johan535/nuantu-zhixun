@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暖途智寻 · 人口走失智能找寻系统｜王俊翰</title>
+<meta name="description" content="从守护星手环越界提醒到社区协助找回，体验暖途智寻竞赛项目的中文交互原型。">
+<link rel="icon" href="star.png"><link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header><nav><a class="logo" href="./"><img src="star.png" alt="">暖途智寻</a><span class="tag">人口走失智能找寻系统</span><a href="#about">项目介绍</a><a href="https://johan535.github.io/portfolio/#work">返回作品集 ↗</a></nav></header>
+<main>
+<div class="heading"><h1>家属守护台</h1><button id="again">重新体验</button></div>
+<p class="intro">王奶奶出门散步后还没回家。查看手环最后传来的位置，帮家人核实她的去向。</p>
+<div class="desk">
+<section class="mapbox" aria-label="社区地图与轨迹回放">
+<div class="scene"><svg id="map" viewBox="0 0 760 460" role="img" aria-label="虚构的星河社区地图。可在下方拖动时间轴查看位置。">
+<image href="community.svg" width="760" height="460"/>
+<circle id="area" cx="223" cy="247" r="150" fill="#2c83ff" fill-opacity=".105" stroke="#246ceb" stroke-width="2.8" stroke-dasharray="8 6"/>
+<polyline id="trail" stroke="#fff" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="line" stroke="#215ee5" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="stops"></g>
+<g id="pin"><ellipse cy="2" rx="16" ry="6" fill="#12305433"/><path d="M0 0 Q-26 -24 -26 -40 A26 26 0 1 1 26 -40 Q26 -24 0 0Z" fill="#fa663b" stroke="white" stroke-width="4"/><circle cy="-40" r="10" fill="white"/></g>
+<g id="cluepoint"></g></svg>
+<div class="mapbadge">星河社区 · 虚构地图</div><button id="resources" aria-pressed="false">附近协助点</button></div>
+<div class="playback">
+<div class="now"><strong id="clock"></strong><span id="where"></span><span id="source"></span></div>
+<div class="rail"><button id="play">▶ 回放</button><input id="moment" type="range" min="0" max="6" value="6" aria-label="手环定位时间"><button id="latest">末次定位</button></div>
+<div class="legend"><span>手环轨迹</span><span>电子围栏</span><span>所选位置</span></div></div>
+</section>
+<section class="panel" aria-label="处置流程"><div class="member"><img src="portrait.svg" alt=""><div><strong>王奶奶</strong><p>守护星手环 · 电量 68%</p></div><span>模拟</span></div><div id="task" aria-live="polite"></div></section>
+</div>
+<p class="notice">竞赛原型演示。人物、轨迹与线索均为虚构，所有操作仅在本页生效，不会发出真实求助。</p>
+<details id="help" hidden><summary>附近协助点</summary><p>社区服务站可协助核对现场信息，卫生站可提供临时休息场所。图中点位均为演示设置。</p></details>
+<section id="about"><div><h2>从守护星手环到社区协助</h2><p>浙江省大学生电子商务创新创业大赛三等奖<br>省级大学生创新创业训练计划项目</p><a href="https://github.com/Johan535/nuantu-zhixun">查看项目源码 ↗</a></div>
+<div><h3>为什么把预警和求助分开？</h3><p>手环出了围栏，可能只是散步绕了远路。家属先查看上报时间和行走轨迹，确认联系不上后才发起协助。志愿者只看到大致区域和衣着特征，家属确认安全后停止共享。</p>
+<h3>王俊翰 · 省级大创第一负责人、竞赛答辩主讲</h3><p>我负责产品原型构思、功能规划和答辩。团队走访了 3 个社区、2 家养老院和 1 所小学，收回 276 份有效问卷。我们据此设计了家属端、守护星手环和云端协作方案。</p><p>相关软件著作权包括《多源寻人信息关联分析平台 V1.0》和《寻人资源动态调配平台 V1.0》。</p>
+<details><summary>原型如何处理定位和线索？</summary><p>地图使用虚构平面坐标，按距家直线距离判断越界。回放依次展示 7 次上报，采样间隔不同。线索按时间、地点和衣着呈现，由体验者判断，再由模拟的社区人员核实。此版本未连接定位设备、人脸识别服务或任何外部救援平台。</p></details></div></section>
+</main><script src="app.js"></script></body></html>
